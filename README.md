@@ -21,34 +21,38 @@ The bonus runs the same attack through the "timing protection" update.
 | | Message (flag) | Held-out accuracy | First pass | After recheck |
 |---|---|---|---|---|
 | Main | `CLOCKSNEVERLIEFRIEND` | 1.00 | 40/40 | 40/40 |
-| Bonus | `NOISECANNOTHIDETRUTH` | 0.98 | 38/40 | 40/40 |
+| Bonus | `NOISECANNOTHIDETRUTH` | 1.00 | 38/40 | 40/40 |
 
-In the bonus, the recheck changed secrets 5 and 25 from label 3 to label 8. The first pass alone would have read `NODSECANNOTHDDETRUTH`. The pair rule changed nothing in either run.
+In the bonus, the recheck changed secret 7 from label 3 to 8 and secret 15 from label 8 to 3. The first pass alone would have read `NOINECASNOTHIDETRUTH`. The pair rule changed nothing in either run.
 
 ### The "timing protection"
 
 | Label | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Plain (ms) | 4.181 | 3.806 | 4.348 | 4.553 | 3.454 | 3.623 | 4.004 | 5.080 | 4.718 | 4.911 |
-| Protected (ms) | 4.744 | 4.428 | 4.937 | 5.175 | 4.082 | 4.226 | 4.620 | 5.703 | 5.321 | 5.501 |
-| Added (ms) | 0.563 | 0.622 | 0.590 | 0.622 | 0.628 | 0.602 | 0.616 | 0.623 | 0.602 | 0.590 |
+| Plain (ms) | 4.190 | 3.870 | 4.397 | 4.578 | 3.500 | 3.672 | 4.039 | 5.125 | 4.751 | 4.963 |
+| Protected (ms) | 4.821 | 4.455 | 4.985 | 5.183 | 4.123 | 4.283 | 4.621 | 5.696 | 5.295 | 5.549 |
+| Added (ms) | 0.631 | 0.585 | 0.588 | 0.605 | 0.622 | 0.611 | 0.582 | 0.571 | 0.544 | 0.587 |
 
-Every label gets about 0.6 ms slower and the order of labels from fastest to slowest stays the same, so the difference between labels still leaks.
+Every label gets 0.54–0.63 ms slower and the order of labels from fastest to slowest stays the same, so the difference between labels still leaks.
 
 ### Attack cost (`improved_problem_2.py`)
 
-Share of 30 trials in which the full message decoded correctly, using a random subset of timings per secret photo:
+Decoding again from a random subset of timings per secret photo, 30 trials each:
 
 | Timings per photo | 2 | 5 | 10 | 20 | 50 | 100 | 200 |
 |---|---|---|---|---|---|---|---|
-| Plain | 0.00 | 0.00 | 0.07 | 0.50 | 0.93 | 1.00 | 1.00 |
-| Protected | 0.00 | 0.00 | 0.00 | 0.00 | 0.13 | 0.70 | 0.97 |
+| Labels right, plain | 0.63 | 0.75 | 0.90 | 0.96 | 1.00 | 1.00 | 1.00 |
+| Labels right, protected | 0.34 | 0.55 | 0.67 | 0.80 | 0.92 | 0.99 | 1.00 |
+| Message right, plain | 0.00 | 0.00 | 0.07 | 0.50 | 0.93 | 1.00 | 1.00 |
+| Message right, protected | 0.00 | 0.00 | 0.00 | 0.00 | 0.13 | 0.70 | 0.97 |
+
+A correct message 95% of the time needs 100 timings per photo on plain PhotoTag and 200 on the protected one: 419 ms against 975 ms of attack time per photo.
 
 ![Attack cost output](images/attack_cost_output.png)
 
 ![Attack cost](images/attack_cost.png)
 
-The protection doubles the number of timings needed. It does not stop the attack.
+The protection makes the attack 2.3x slower. It does not stop it.
 
 ### Constant-time padding
 
