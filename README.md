@@ -81,4 +81,4 @@ On Google Colab with a T4 GPU and Python 3.13:
 !pip install nimblemind-1.0-cp313-cp313-linux_x86_64.whl
 ```
 
-Run `problem_2.py`, then `improved_problem_2.py` in the same notebook.
+Run `problem_2.py`, then `improved_problem_2.py` in the same notebook. `Falcon_Problem2.ipynb` is the run behind the results above.
