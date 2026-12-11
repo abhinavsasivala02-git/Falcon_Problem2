@@ -16,6 +16,8 @@ The bonus runs the same attack through the "timing protection" update.
 
 ## Results
 
+![problem_2.py output](images/problem_2_output.png)
+
 | | Message (flag) | Held-out accuracy | First pass | After recheck |
 |---|---|---|---|---|
 | Main | `CLOCKSNEVERLIEFRIEND` | 1.00 | 40/40 | 40/40 |
@@ -42,6 +44,8 @@ Share of 30 trials in which the full message decoded correctly, using a random s
 | Plain | 0.00 | 0.00 | 0.07 | 0.50 | 0.93 | 1.00 | 1.00 |
 | Protected | 0.00 | 0.00 | 0.00 | 0.00 | 0.13 | 0.70 | 0.97 |
 
+![Attack cost output](images/attack_cost_output.png)
+
 ![Attack cost](images/attack_cost.png)
 
 The protection doubles the number of timings needed. It does not stop the attack.
@@ -55,6 +59,8 @@ Padding every call to a fixed 22.71 ms removes the leak:
 | Plain PhotoTag | 1.00 | 4.53 ms |
 | NimbleMind protection | 1.00 | – |
 | Constant-time padding | 0.10 (chance) | 22.75 ms |
+
+![Padding output](images/padding_output.png)
 
 ### Labels of the secret photos
 
